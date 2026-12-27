@@ -147,13 +147,10 @@ http://localhost:8080/
 
 ## 📸 Screenshots
 
-Add your project screenshots here.
+<img width="1898" height="905" alt="image" src="https://github.com/user-attachments/assets/3a08ec9b-7b41-4e96-9551-fa71406224f3" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/b561e041-86b0-4ef2-bc19-ba7407e37343" />
 
-Example:
 
-```text
-![Dashboard](screenshots/dashboard.png)
-```
 
 ## 🎯 Learning Outcomes
 
