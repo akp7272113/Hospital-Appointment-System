@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CarePlus | Hospital Management</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">✚</div>
+            <h2>CarePlus</h2>
+        </div>
+
+        <p class="menu-heading">MAIN MENU</p>
+
+        <nav>
+            <a href="#dashboard" class="nav-link active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="#patients" class="nav-link">
+                <span>♙</span> Patients
+            </a>
+
+            <a href="#register" class="nav-link">
+                <span>＋</span> Add Patient
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="admin-card">
+                <div class="avatar">A</div>
+                <div>
+                    <h4>Administrator</h4>
+                    <p>Hospital Admin</p>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="topbar">
+
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+
+                <div>
+                    <h2>Hospital Dashboard</h2>
+                    <p>Manage your patients efficiently</p>
+                </div>
+            </div>
+
+            <div class="header-right">
+                <span class="status-dot"></span>
+                <span>System Online</span>
+            </div>
+
+        </header>
+
+
+        <!-- Dashboard -->
+        <section id="dashboard" class="content-section">
+
+            <div class="welcome-section">
+                <div>
+                    <h1>Welcome to CarePlus 👋</h1>
+                    <p>Manage patient records from one place.</p>
+                </div>
+
+                <button class="primary-btn"
+                        onclick="showRegistrationForm()">
+                    + Add New Patient
+                </button>
+            </div>
+
+
+            <!-- Statistics -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">♙</div>
+                    <div>
+                        <p>Total Patients</p>
+                        <h2 id="totalPatients">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <div>
+                        <p>Male Patients</p>
+                        <h2 id="malePatients">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon pink">♡</div>
+                    <div>
+                        <p>Female Patients</p>
+                        <h2 id="femalePatients">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">+</div>
+                    <div>
+                        <p>Other Patients</p>
+                        <h2 id="otherPatients">0</h2>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- Patient Form -->
+            <section class="panel" id="register">
+
+                <div class="panel-header">
+                    <div>
+                        <h2 id="formTitle">Register New Patient</h2>
+                        <p>Enter patient information below</p>
+                    </div>
+
+                    <span class="form-badge" id="formBadge">
+                        NEW PATIENT
+                    </span>
+                </div>
+
+                <div id="message" class="message"></div>
+
+                <form id="patientForm">
+
+                    <input type="hidden" id="patientId">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="name">Patient Name *</label>
+                            <input type="text"
+                                   id="name"
+                                   placeholder="Enter full name"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email"
+                                   id="email"
+                                   placeholder="example@gmail.com"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel"
+                                   id="phone"
+                                   placeholder="10 digit mobile number"
+                                   pattern="[0-9]{10}"
+                                   maxlength="10"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="age">Age *</label>
+                            <input type="number"
+                                   id="age"
+                                   placeholder="Enter age"
+                                   min="1"
+                                   max="120"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="gender">Gender *</label>
+
+                            <select id="gender" required>
+                                <option value="">Select Gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+
+                        <button type="submit"
+                                class="primary-btn"
+                                id="submitBtn">
+                            Register Patient
+                        </button>
+
+                        <button type="button"
+                                class="secondary-btn hidden"
+                                id="cancelBtn"
+                                onclick="resetForm()">
+                            Cancel
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- Patients Table -->
+            <section class="panel" id="patients">
+
+                <div class="panel-header patient-header">
+                    <div>
+                        <h2>Patient Records</h2>
+                        <p>View and manage registered patients</p>
+                    </div>
+
+                    <div class="search-box">
+                        <span>⌕</span>
+                        <input type="search"
+                               id="searchInput"
+                               placeholder="Search patients...">
+                    </div>
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Patient Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Age</th>
+                            <th>Gender</th>
+                            <th>Actions</th>
+                        </tr>
+                        </thead>
+
+                        <tbody id="patientTable">
+
+                        <tr>
+                            <td colspan="7" class="empty-state">
+                                Loading patients...
+                            </td>
+                        </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="table-footer">
+                    <span id="recordCount">Showing 0 patients</span>
+
+                    <button class="refresh-btn"
+                            onclick="loadPatients()">
+                        ↻ Refresh
+                    </button>
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- Footer -->
+        <footer>
+            <p>© 2026 CarePlus Hospital Management System.</p>
+            <p>Designed with ❤️ using Spring Boot</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
